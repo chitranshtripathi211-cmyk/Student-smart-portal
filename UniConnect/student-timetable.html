@@ -1,0 +1,339 @@
+<!-- 
+    File: student-timetable.html
+    Project: UniConnect
+    Description: Page for students to view their class timetable.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timetable - UniConnect</title>
+    
+    <!-- Google Fonts: Poppins for headings, Roboto for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Internal CSS for the dashboard -->
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #e67e22;
+            --primary-light: #f39c12;
+            --white-color: #ffffff;
+            --dark-color: #2c3e50;
+            --text-color: #34495e;
+            --light-gray-color: #f4f7fa;
+            --border-color: #ecf0f1;
+            --sidebar-bg: #ffffff;
+            --sidebar-width: 260px;
+            --heading-font: 'Poppins', sans-serif;
+            --body-font: 'Roboto', sans-serif;
+            /* REVISED: Simplified colors for timetable cells */
+            --lab-bg: #eaf2f8;
+            --special-bg: #fef5e7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--body-font); background-color: var(--light-gray-color); color: var(--text-color); }
+
+        /* --- Main Layout --- */
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            position: fixed; top: 0; left: 0; height: 100%; z-index: 1000;
+            transition: transform 0.3s ease-in-out;
+        }
+        .sidebar-profile { padding: 30px; text-align: center; border-bottom: 1px solid var(--border-color); }
+        .sidebar-profile img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-color); margin-bottom: 10px; }
+        .sidebar-profile h3 { font-size: 1.2rem; color: var(--dark-color); }
+        .sidebar-profile p { font-size: 0.9rem; color: var(--text-color); margin-bottom: 10px; }
+        .view-profile-link { font-size: 0.8rem; color: var(--primary-color); text-decoration: none; font-weight: 500; }
+        .view-profile-link:hover { text-decoration: underline; }
+        .sidebar-nav { padding: 20px 0; }
+        .sidebar-nav ul { list-style: none; }
+        .sidebar-nav a { display: flex; align-items: center; gap: 15px; padding: 15px 30px; color: var(--text-color); text-decoration: none; font-weight: 500; transition: all 0.3s ease; border-left: 4px solid transparent; }
+        .sidebar-nav a i { font-size: 1.2rem; width: 20px; text-align: center; }
+        .sidebar-nav a:hover { background-color: var(--light-gray-color); color: var(--primary-color); }
+        .sidebar-nav a.active { background-color: #fdf2e9; color: var(--primary-color); border-left-color: var(--primary-color); }
+
+        /* --- Main Content --- */
+        .main-content { flex-grow: 1; margin-left: var(--sidebar-width); padding: 30px; transition: margin-left 0.3s ease-in-out; }
+
+        /* --- Header --- */
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header-left { display: flex; align-items: center; gap: 20px; }
+        .hamburger-menu { font-size: 1.5rem; cursor: pointer; color: var(--dark-color); }
+        .dashboard-header h1 { font-size: 1.8rem; color: var(--dark-color); }
+        .header-right { display: flex; align-items: center; }
+        .header-right a { font-size: 1.5rem; color: var(--text-color); margin-left: 20px; text-decoration: none; }
+        .profile-dropdown { display: flex; align-items: center; cursor: pointer; }
+        .profile-dropdown i.fa-angle-down { font-size: 1rem; margin-left: 5px; }
+
+        /* --- Timetable Page Styles --- */
+        .card {
+            background-color: var(--white-color);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .card-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .card-header h3 {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+        }
+        .timetable-container {
+            overflow-x: auto; /* For responsiveness */
+        }
+        .timetable {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        .timetable th, .timetable td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            min-width: 100px;
+        }
+        .timetable thead th {
+            background-color: var(--dark-color);
+            color: var(--white-color);
+            font-family: var(--heading-font);
+        }
+        .timetable .day-header {
+            background-color: var(--light-gray-color);
+            font-weight: bold;
+            width: 80px;
+        }
+        .timetable .class-cell {
+            font-size: 0.9rem;
+        }
+        .timetable .class-cell .subject {
+            font-weight: bold;
+            display: block;
+        }
+        .timetable .class-cell .faculty {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+        .lunch-cell {
+            background-color: #f8f9f9;
+        }
+        /* REVISED: Simplified cell highlighting */
+        .lab-cell { background-color: var(--lab-bg); }
+        .special-cell { background-color: var(--special-bg); }
+
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .legend-list { list-style: none; }
+        .legend-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .legend-list li:last-child { border-bottom: none; }
+        .legend-list .code { font-weight: bold; }
+
+        /* --- Responsive & Sidebar Toggle --- */
+        body.sidebar-collapsed .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+        body.sidebar-collapsed .main-content { margin-left: 0; }
+        @media(max-width: 992px) {
+            .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+            .main-content { margin-left: 0; }
+            body.sidebar-open .sidebar { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- ======================= Sidebar ======================= -->
+        <aside class="sidebar">
+            <div class="sidebar-profile">
+                <img src="https://placehold.co/100x100/e67e22/ffffff?text=CT" alt="Profile Picture">
+                <h3>Chitransh Tripathi</h3>
+                <p>5th Sem, CSE</p>
+                <a href="student-profile.html" class="view-profile-link">View Profile</a>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="student-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="student-profile.html"><i class="fas fa-user"></i> My Profile</a></li>
+                    <li><a href="student-attendance.html"><i class="fas fa-check-circle"></i> Attendance</a></li>
+                    <li><a href="student-assignments.html"><i class="fas fa-book-open"></i> Assignments</a></li>
+                    <li><a href="student-results.html"><i class="fas fa-poll"></i> Results</a></li>
+                    <li><a href="student-notice.html"><i class="fas fa-bullhorn"></i> Notice Board</a></li>
+                    <li><a href="student-library.html"><i class="fas fa-book-reader"></i> Library</a></li>
+                    <li><a href="student-calendar.html"><i class="fas fa-calendar-week"></i> Events Calendar</a></li>
+                    <li><a href="faculty-directory.html"><i class="fas fa-users"></i> Faculty Directory</a></li>
+                    <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- ======================= Main Content ======================= -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <i class="fas fa-bars hamburger-menu"></i>
+                    <h1>Class Timetable</h1>
+                </div>
+                <div class="header-right">
+                    <a href="#"><i class="fas fa-bell"></i></a>
+                    <a href="#" class="profile-dropdown">
+                        <i class="fas fa-user-circle"></i>
+                        <i class="fas fa-angle-down"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Timetable Card -->
+            <div class="card">
+                <div class="card-header"><h3>B.Tech - V Semester (Section A & B)</h3></div>
+                <div class="timetable-container">
+                    <table class="timetable">
+                        <thead>
+                            <tr>
+                                <th>DAY/PERIOD</th>
+                                <th>I<br>9:00-9:50</th>
+                                <th>II<br>9:50-10:40</th>
+                                <th>III<br>10:40-11:30</th>
+                                <th>IV<br>11:30-12:20</th>
+                                <th>LUNCH<br>12:20-1:00</th>
+                                <th>V<br>1:00-1:50</th>
+                                <th>VI<br>1:50-2:35</th>
+                                <th>VII<br>2:35-3:20</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="mon">
+                                <td class="day-header">MON</td>
+                                <td class="class-cell"><span class="subject">CN</span><span class="faculty">(PMA)</span></td>
+                                <td class="class-cell"><span class="subject">FLAT</span><span class="faculty">(AV)</span></td>
+                                <td class="class-cell"><span class="subject">MP</span><span class="faculty">(TG)</span></td>
+                                <td class="class-cell special-cell"><span class="subject">LIB</span></td>
+                                <td class="lunch-cell"></td>
+                                <td class="class-cell"><span class="subject">DAP</span><span class="faculty">(DRK)</span></td>
+                                <td colspan="2" class="class-cell lab-cell"><span class="subject">MICRO-LAB</span><span class="faculty">(TG)</span></td>
+                            </tr>
+                             <tr id="tue">
+                                <td class="day-header">TUE</td>
+                                <td class="class-cell"><span class="subject">MP(T)</span><span class="faculty">(TG)</span></td>
+                                <td class="class-cell"><span class="subject">FLAT</span><span class="faculty">(AV)</span></td>
+                                <td class="class-cell"><span class="subject">CG</span><span class="faculty">(YKR)</span></td>
+                                <td class="class-cell"><span class="subject">DAP(T)</span><span class="faculty">(DRK)</span></td>
+                                <td class="lunch-cell"></td>
+                                <td class="class-cell"><span class="subject">CN</span><span class="faculty">(PMA)</span></td>
+                                <td colspan="2" class="class-cell lab-cell"><span class="subject">CN LAB</span><span class="faculty">(PMA)</span></td>
+                            </tr>
+                             <tr id="wed">
+                                <td class="day-header">WED</td>
+                                <td class="class-cell"><span class="subject">CG</span><span class="faculty">(YKR)</span></td>
+                                <td class="class-cell"><span class="subject">MP</span><span class="faculty">(TG)</span></td>
+                                <td class="class-cell"><span class="subject">FLAT</span><span class="faculty">(AV)</span></td>
+                                <td class="class-cell"><span class="subject">CN</span><span class="faculty">(PMA)</span></td>
+                                <td class="lunch-cell"></td>
+                                <td class="class-cell"><span class="subject">MP</span><span class="faculty">(DRK)</span></td>
+                                <td class="class-cell"><span class="subject">DAP</span><span class="faculty">(TG)</span></td>
+                                <td class="class-cell"><span class="subject">CN</span><span class="faculty">(PMA)</span></td>
+                            </tr>
+                             <tr id="thu">
+                                <td class="day-header">THU</td>
+                                <td class="class-cell"><span class="subject">MP</span><span class="faculty">(TG)</span></td>
+                                <td class="class-cell"><span class="subject">FLAT (T)</span><span class="faculty">(AV)</span></td>
+                                <td colspan="2" class="class-cell lab-cell"><span class="subject">CG Lab</span><span class="faculty">(AKS)</span></td>
+                                <td class="lunch-cell"></td>
+                                <td class="class-cell"><span class="subject">CN</span><span class="faculty">(PMA)</span></td>
+                                <td class="class-cell"><span class="subject">DAP</span><span class="faculty">(DRK)</span></td>
+                                <td class="class-cell"><span class="subject">CG</span><span class="faculty">(YKR)</span></td>
+                            </tr>
+                            <tr id="fri">
+                                <td class="day-header">FRI</td>
+                                <td class="class-cell"><span class="subject">FLAT</span><span class="faculty">(AV)</span></td>
+                                <td class="class-cell"><span class="subject">CG</span><span class="faculty">(YKR)</span></td>
+                                <td colspan="2" class="class-cell lab-cell"><span class="subject">DAP-LAB</span><span class="faculty">(DS)</span></td>
+                                <td class="lunch-cell"></td>
+                                <td class="class-cell"><span class="subject">CN (T)</span><span class="faculty">(PMA)</span></td>
+                                <td colspan="2" class="class-cell special-cell"><span class="subject">ES</span><span class="faculty">(RSD)</span></td>
+                            </tr>
+                            <tr id="sat">
+                                <td class="day-header">SAT</td>
+                                <td class="class-cell"><span class="subject">DAP</span><span class="faculty">(DRK)</span></td>
+                                <td class="class-cell"><span class="subject">FLAT</span><span class="faculty">(AV)</span></td>
+                                <td class="class-cell"><span class="subject">CG</span><span class="faculty">(YKR)</span></td>
+                                <td class="class-cell"><span class="subject">MP</span><span class="faculty">(TG)</span></td>
+                                <td class="lunch-cell"></td>
+                                <td colspan="3" class="class-cell"><span class="subject">COMMUNICATION/APTI REASONING</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Legend Card -->
+            <div class="card">
+                <div class="card-header"><h3>Subjects & Faculties</h3></div>
+                <div class="legend-grid">
+                    <div>
+                        <h4>Subjects</h4>
+                        <ul class="legend-list">
+                            <li><span class="code">MP</span> <span>Microprocessors & Interfaces</span></li>
+                            <li><span class="code">CN</span> <span>Computer Networks</span></li>
+                            <li><span class="code">FLAT</span> <span>Formal Languages and Automata Theory</span></li>
+                            <li><span class="code">DAP</span> <span>Data Analytics with Python</span></li>
+                            <li><span class="code">CG</span> <span>Computer Graphics</span></li>
+                            <li><span class="code">ES</span> <span>Environmental Sciences</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Faculties</h4>
+                        <ul class="legend-list">
+                            <li><span class="code">TG</span> <span>Mr. Tikeshwar Gajpal</span></li>
+                            <li><span class="code">PMA</span> <span>Mr. Prakashmani Awasthi</span></li>
+                            <li><span class="code">AV</span> <span>Dr. Apurv Verma</span></li>
+                            <li><span class="code">DRK</span> <span>Mr. Deepak Rao Khadatkar</span></li>
+                            <li><span class="code">YKR</span> <span>Dr. Yogesh Kumar Rathore</span></li>
+                            <li><span class="code">RSD</span> <span>Dr. Rakesh Singh Dhundhel</span></li>
+                            <li><span class="code">AKS</span> <span>(AKS)</span></li>
+                            <li><span class="code">DS</span> <span>(DS)</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JavaScript for dynamic sidebar -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Sidebar Logic ---
+            const hamburger = document.querySelector('.hamburger-menu');
+            const body = document.querySelector('body');
+
+            hamburger.addEventListener('click', () => {
+                if (window.innerWidth <= 992) { body.classList.toggle('sidebar-open'); } 
+                else { body.classList.toggle('sidebar-collapsed'); }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+    "ct1": [
+      {"roll": "CS-23-001", "marks": {"CN": 35, "FLAT": 33, "MP": 32, "CG": 32, "DAP": 30}},
+      {"roll": "CS-23-002", "marks": {"CN": 25, "FLAT": 28, "MP": 22, "CG": 30, "DAP": 27}},
+      {"roll": "CS-23-003", "marks": {"CN": 31, "FLAT": 29, "MP": 25, "CG": 33, "DAP": 28}},
+      {"roll": "CS-23-004", "marks": {"CN": 22, "FLAT": 26, "MP": 14, "CG": 28, "DAP": 25}},
+      {"roll": "CS-23-005", "marks": {"CN": 28, "FLAT": 30, "MP": 24, "CG": 31, "DAP": 29}},
+      {"roll": "CS-23-006", "marks": {"CN": 26, "FLAT": 27, "MP": 21, "CG": 29, "DAP": 26}},
+      {"roll": "CS-23-007", "marks": {"CN": 30, "FLAT": 32, "MP": 26, "CG": 34, "DAP": 30}},
+      {"roll": "CS-23-008", "marks": {"CN": 24, "FLAT": 25, "MP": 12, "CG": 27, "DAP": 24}},
+      {"roll": "CS-23-009", "marks": {"CN": 29, "FLAT": 31, "MP": 23, "CG": 32, "DAP": 28}},
+      {"roll": "CS-23-010", "marks": {"CN": 27, "FLAT": 28, "MP": 20, "CG": 30, "DAP": 27}},
+      {"roll": "CS-23-011", "marks": {"CN": 32, "FLAT": 33, "MP": 28, "CG": 35, "DAP": 31}},
+      {"roll": "CS-23-012", "marks": {"CN": 21, "FLAT": 24, "MP": 15, "CG": 26, "DAP": 23}},
+      {"roll": "CS-23-013", "marks": {"CN": 28, "FLAT": 29, "MP": 22, "CG": 31, "DAP": 27}},
+      {"roll": "CS-23-014", "marks": {"CN": 26, "FLAT": 27, "MP": 18, "CG": 29, "DAP": 26}},
+      {"roll": "CS-23-015", "marks": {"CN": 31, "FLAT": 32, "MP": 27, "CG": 33, "DAP": 29}},
+      {"roll": "CS-23-016", "marks": {"CN": 23, "FLAT": 26, "MP": 13, "CG": 28, "DAP": 25}},
+      {"roll": "CS-23-017", "marks": {"CN": 29, "FLAT": 30, "MP": 24, "CG": 32, "DAP": 28}},
+      {"roll": "CS-23-018", "marks": {"CN": 27, "FLAT": 28, "MP": 21, "CG": 30, "DAP": 27}},
+      {"roll": "CS-23-019", "marks": {"CN": 33, "FLAT": 34, "MP": 29, "CG": 36, "DAP": 32}},
+      {"roll": "CS-23-020", "marks": {"CN": 20, "FLAT": 23, "MP": 11, "CG": 25, "DAP": 22}},
+      {"roll": "CS-23-021", "marks": {"CN": 28, "FLAT": 29, "MP": 23, "CG": 31, "DAP": 27}},
+      {"roll": "CS-23-022", "marks": {"CN": 25, "FLAT": 27, "MP": 19, "CG": 29, "DAP": 26}},
+      {"roll": "CS-23-023", "marks": {"CN": 30, "FLAT": 31, "MP": 26, "CG": 33, "DAP": 29}},
+      {"roll": "CS-23-024", "marks": {"CN": 22, "FLAT": 25, "MP": 14, "CG": 27, "DAP": 24}},
+      {"roll": "CS-23-025", "marks": {"CN": 29, "FLAT": 30, "MP": 25, "CG": 32, "DAP": 28}},
+      {"roll": "CS-23-026", "marks": {"CN": 27, "FLAT": 28, "MP": 20, "CG": 30, "DAP": 27}},
+      {"roll": "CS-23-027", "marks": {"CN": 32, "FLAT": 33, "MP": 28, "CG": 35, "DAP": 31}},
+      {"roll": "CS-23-028", "marks": {"CN": 24, "FLAT": 26, "MP": 15, "CG": 28, "DAP": 25}},
+      {"roll": "CS-23-029", "marks": {"CN": 28, "FLAT": 29, "MP": 22, "CG": 31, "DAP": 27}},
+      {"roll": "CS-23-030", "marks": {"CN": 26, "FLAT": 27, "MP": 17, "CG": 29, "DAP": 26}}
+    ]
+  }
+   

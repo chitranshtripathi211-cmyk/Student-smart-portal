@@ -1,0 +1,428 @@
+<!-- 
+    File: student-assignments.html
+    Project: UniConnect
+    Description: Page for students to view and download their assignments.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments - UniConnect</title>
+    
+    <!-- Google Fonts: Poppins for headings, Roboto for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Internal CSS for the dashboard -->
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #e67e22;
+            --primary-light: #f39c12;
+            --white-color: #ffffff;
+            --dark-color: #2c3e50;
+            --text-color: #34495e;
+            --light-gray-color: #f4f7fa;
+            --border-color: #ecf0f1;
+            --sidebar-bg: #ffffff;
+            --sidebar-width: 260px;
+            --heading-font: 'Poppins', sans-serif;
+            --body-font: 'Roboto', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--body-font);
+            background-color: var(--light-gray-color);
+            color: var(--text-color);
+        }
+
+        /* --- Main Layout --- */
+        .dashboard-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            z-index: 1000;
+            transition: transform 0.3s ease-in-out;
+        }
+        .sidebar-profile {
+            padding: 30px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .sidebar-profile img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .sidebar-profile h3 { font-size: 1.2rem; color: var(--dark-color); }
+        .sidebar-profile p { font-size: 0.9rem; color: var(--text-color); margin-bottom: 10px; }
+        .view-profile-link { font-size: 0.8rem; color: var(--primary-color); text-decoration: none; font-weight: 500; }
+        .view-profile-link:hover { text-decoration: underline; }
+
+        .sidebar-nav { padding: 20px 0; }
+        .sidebar-nav ul { list-style: none; }
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 30px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        .sidebar-nav a i { font-size: 1.2rem; width: 20px; text-align: center; }
+        .sidebar-nav a:hover { background-color: var(--light-gray-color); color: var(--primary-color); }
+        .sidebar-nav a.active { background-color: #fdf2e9; color: var(--primary-color); border-left-color: var(--primary-color); }
+
+        /* --- Main Content --- */
+        .main-content {
+            flex-grow: 1;
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+            transition: margin-left 0.3s ease-in-out;
+        }
+
+        /* --- Header --- */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .header-left { display: flex; align-items: center; gap: 20px; }
+        .hamburger-menu { font-size: 1.5rem; cursor: pointer; color: var(--dark-color); }
+        .dashboard-header h1 { font-size: 1.8rem; color: var(--dark-color); }
+        .header-right { display: flex; align-items: center; }
+        .header-right a { font-size: 1.5rem; color: var(--text-color); margin-left: 20px; text-decoration: none; }
+        .profile-dropdown { display: flex; align-items: center; cursor: pointer; }
+        .profile-dropdown i.fa-angle-down { font-size: 1rem; margin-left: 5px; }
+
+        /* --- Assignments Page Specific Styles --- */
+        .card {
+            background-color: var(--white-color);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .card-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .card-header h3 {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+        }
+
+        /* Tabs Styles */
+        .subject-tabs {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: var(--heading-font);
+            font-size: 1rem;
+            color: var(--text-color);
+            position: relative;
+            border-bottom: 3px solid transparent;
+        }
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Assignment List Styles */
+        .assignment-list ul {
+            list-style: none;
+        }
+        .assignment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        .assignment-item:hover {
+            background-color: var(--light-gray-color);
+        }
+        .assignment-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .assignment-info .file-icon {
+            font-size: 2rem;
+        }
+        .file-icon.pdf { color: #e74c3c; }
+        .file-icon.docx { color: #3498db; }
+        
+        .assignment-title {
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        .due-date {
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+        .download-btn {
+            padding: 8px 16px;
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+        .download-btn:hover {
+            background-color: var(--primary-light);
+        }
+        .download-btn i {
+            margin-right: 5px;
+        }
+
+        /* --- Responsive & Sidebar Toggle --- */
+        body.sidebar-collapsed .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+        body.sidebar-collapsed .main-content { margin-left: 0; }
+        @media(max-width: 992px) {
+            .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+            .main-content { margin-left: 0; }
+            body.sidebar-open .sidebar { transform: translateX(0); }
+        }
+        @media(max-width: 768px) {
+            .assignment-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- ======================= Sidebar ======================= -->
+        <aside class="sidebar">
+            <div class="sidebar-profile">
+                <img src="https://placehold.co/100x100/e67e22/ffffff?text=CT" alt="Profile Picture">
+                <h3>Chitransh Tripathi</h3>
+                <p>5th Sem, CSE</p>
+                <a href="student-profile.html" class="view-profile-link">View Profile</a>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="student-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="student-timetable.html"><i class="fas fa-calendar-alt"></i> Timetable</a></li>
+                    <li><a href="student-attendance.html"><i class="fas fa-check-circle"></i> Attendance</a></li>
+                    <li><a href="student-assignments.html" class="active"><i class="fas fa-book-open"></i> Assignments</a></li>
+                    <li><a href="student-results.html"><i class="fas fa-poll"></i> Results</a></li>
+                    <li><a href="student-notice.html"><i class="fas fa-bullhorn"></i> Notice Board</a></li>
+                    <li><a href="student-library.html"><i class="fas fa-book-reader"></i> Library</a></li>
+                    <li><a href="student-calendar.html"><i class="fas fa-calendar-week"></i> Events Calendar</a></li>
+                    <li><a href="faculty-directory.html"><i class="fas fa-users"></i> Faculty Directory</a></li>
+                    <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+        </aside>
+
+        <!-- ======================= Main Content ======================= -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <i class="fas fa-bars hamburger-menu"></i>
+                    <h1>Assignments</h1>
+                </div>
+                <div class="header-right">
+                    <a href="#"><i class="fas fa-bell"></i></a>
+                    <a href="#" class="profile-dropdown">
+                        <i class="fas fa-user-circle"></i>
+                        <i class="fas fa-angle-down"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Latest Assignments Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Due Soon</h3>
+                </div>
+                <div class="assignment-list">
+                    <ul>
+                        <li>
+                            <div class="assignment-item">
+                                <div class="assignment-info">
+                                    <i class="fas fa-file-pdf file-icon pdf"></i>
+                                    <div>
+                                        <div class="assignment-title">Computer Graphics: Assignment 3</div>
+                                        <div class="due-date">Due: 25 Aug 2025</div>
+                                    </div>
+                                </div>
+                                <a href="#" class="download-btn"><i class="fas fa-download"></i> Download</a>
+                            </div>
+                        </li>
+                        <li>
+                             <div class="assignment-item">
+                                <div class="assignment-info">
+                                    <i class="fas fa-file-word file-icon docx"></i>
+                                    <div>
+                                        <div class="assignment-title">Python Lab: Final Project Proposal</div>
+                                        <div class="due-date">Due: 28 Aug 2025</div>
+                                    </div>
+                                </div>
+                                <a href="#" class="download-btn"><i class="fas fa-download"></i> Download</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- All Assignments Card with Tabs -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>All Assignments</h3>
+                </div>
+                <div class="subject-tabs">
+                    <button class="tab-btn active" data-subject="python">Python</button>
+                    <button class="tab-btn" data-subject="graphics">Graphics</button>
+                    <button class="tab-btn" data-subject="network">Network</button>
+                    <button class="tab-btn" data-subject="flat">FLAT</button>
+                </div>
+                <div class="assignment-list">
+                    <!-- Python Assignments -->
+                    <div id="python" class="tab-content active">
+                        <ul>
+                            <li>
+                                <div class="assignment-item">
+                                    <div class="assignment-info">
+                                        <i class="fas fa-file-word file-icon docx"></i>
+                                        <div>
+                                            <div class="assignment-title">Lab 1: Basic Syntax</div>
+                                            <div class="due-date">Due: 05 Jul 2025</div>
+                                        </div>
+                                    </div>
+                                    <a href="#" class="download-btn"><i class="fas fa-download"></i> Download</a>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="assignment-item">
+                                    <div class="assignment-info">
+                                        <i class="fas fa-file-word file-icon docx"></i>
+                                        <div>
+                                            <div class="assignment-title">Lab 2: Data Structures</div>
+                                            <div class="due-date">Due: 19 Jul 2025</div>
+                                        </div>
+                                    </div>
+                                    <a href="#" class="download-btn"><i class="fas fa-download"></i> Download</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Graphics Assignments -->
+                    <div id="graphics" class="tab-content">
+                         <ul>
+                            <li>
+                                <div class="assignment-item">
+                                    <div class="assignment-info">
+                                        <i class="fas fa-file-pdf file-icon pdf"></i>
+                                        <div>
+                                            <div class="assignment-title">Assignment 1: Line Drawing Algorithms</div>
+                                            <div class="due-date">Due: 10 Jul 2025</div>
+                                        </div>
+                                    </div>
+                                    <a href="#" class="download-btn"><i class="fas fa-download"></i> Download</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Network Assignments -->
+                    <div id="network" class="tab-content">
+                        <!-- No assignments yet -->
+                    </div>
+                    <!-- FLAT Assignments -->
+                    <div id="flat" class="tab-content">
+                        <!-- No assignments yet -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript for dynamic sidebar and tabs -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Sidebar Logic ---
+            const hamburger = document.querySelector('.hamburger-menu');
+            const body = document.querySelector('body');
+
+            function toggleSidebar() {
+                if (window.innerWidth <= 992) {
+                    body.classList.toggle('sidebar-open');
+                    body.classList.remove('sidebar-collapsed');
+                } else {
+                    body.classList.toggle('sidebar-collapsed');
+                    body.classList.remove('sidebar-open');
+                }
+            }
+            hamburger.addEventListener('click', toggleSidebar);
+            if (window.innerWidth > 992) {
+                // body.classList.add('sidebar-collapsed');
+            }
+
+            // --- Tabs Logic ---
+            const tabs = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Deactivate all tabs and content
+                    tabs.forEach(item => item.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Activate the clicked tab and its content
+                    tab.classList.add('active');
+                    const subject = tab.getAttribute('data-subject');
+                    document.getElementById(subject).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

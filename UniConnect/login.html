@@ -1,0 +1,397 @@
+<!-- 
+    File: login-v2.html
+    Project: UniConnect
+    Description: A redesigned, attractive login page for Admins and Students.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login V2 - UniConnect</title>
+    
+    <!-- Google Fonts: Poppins for headings, Roboto for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Internal CSS for the entire page -->
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #e67e22;
+            --primary-light: #f39c12;
+            --white-color: #ffffff;
+            --dark-color: #2c3e50;
+            --text-color: #34495e;
+            --light-gray-color: #f9f9f9;
+            --heading-font: 'Poppins', sans-serif;
+            --body-font: 'Roboto', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--body-font);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+        
+        /* --- Header & Navbar Styles --- */
+        .header {
+            background: var(--white-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        .nav-logo {
+            font-family: var(--heading-font);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+        .nav-link {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+        .btn-login {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-family: var(--heading-font);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        .btn-login:hover {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+        }
+        .hamburger { display: none; }
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--dark-color);
+        }
+
+        /* --- Centered Login Page Design --- */
+        .login-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 80px - 282px); /* Adjusted for new footer height */
+            background-color: var(--light-gray-color);
+            padding: 40px 20px;
+        }
+        
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+            background: var(--white-color);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .role-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        .role-toggle .toggle-btn {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            color: var(--text-color);
+            cursor: pointer;
+            font-family: var(--heading-font);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        .role-toggle .toggle-btn.active {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        .form-group .input-icon {
+            position: absolute;
+            top: 13px;
+            left: 15px;
+            color: #aaa;
+            transition: color 0.3s ease;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-family: var(--body-font);
+            font-size: 1rem;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        .form-group input:focus + .input-icon {
+            color: var(--primary-color);
+        }
+
+        .btn-login-submit {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: var(--heading-font);
+            transition: all 0.3s ease;
+        }
+        .btn-login-submit:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        /* --- Footer Styles --- */
+        .footer {
+            background-color: var(--dark-color);
+            color: #bdc3c7;
+            padding: 60px 0 20px 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h4 {
+            font-family: var(--heading-font);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--white-color);
+        }
+        .footer-col p {
+            margin-bottom: 10px;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: #bdc3c7; }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a { color: #bdc3c7; transition: color 0.3s ease; }
+        .social-links a:hover { color: var(--primary-color); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+        }
+
+        /* --- Responsive Design --- */
+        @media(max-width: 768px) {
+            .hamburger { display: block; cursor: pointer; }
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background-color: var(--white-color);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+            .nav-menu.active { left: 0; }
+            .nav-item { padding: 1.5rem 0; }
+            .btn-login { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================= Header & Navigation Bar ======================= -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="nav-logo">UniConnect Portal</a>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="academics.html" class="nav-link">Academics</a></li>
+                    <li class="nav-item"><a href="admissions.html" class="nav-link">Admissions</a></li>
+                    <li class="nav-item"><a href="index.html#features" class="nav-link">Features</a></li>
+                    <li class="nav-item"><a href="contact-support.html" class="nav-link">Support</a></li>
+                </ul>
+                <a href="login.html" class="btn btn-login">Portal Login</a>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="login-wrapper">
+            <div class="login-box">
+                <h2>Sign In</h2>
+                <div class="role-toggle">
+                    <button id="admin-btn" class="toggle-btn active">Admin</button>
+                    <button id="student-btn" class="toggle-btn">Student</button>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <input type="text" id="username" name="username" value="admin_user" required>
+                        <i class="fas fa-user input-icon"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" name="password" value="password123" required>
+                        <i class="fas fa-lock input-icon"></i>
+                    </div>
+                    <button type="submit" class="btn-login-submit">Login</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================= Footer ======================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>UniConnect Institute</h4>
+                    <p>Fostering excellence in education and research.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About the Institute</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Raipur, Chhattisgarh, India</p>
+                    <p><i class="fas fa-envelope"></i> contact@uniconnect.edu</p>
+                    <p><i class="fas fa-phone"></i> +91 12345 67890</p>
+                </div>
+                 <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v2.385z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-4.481 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/></svg>
+                        </a>
+                         <a href="#" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.012 3.584-.07 4.85c-.148 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.85s.012-3.584.07-4.85c.149-3.225 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.85-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.947s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 UniConnect Institute. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu & Login Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector(".hamburger");
+            const navMenu = document.querySelector(".nav-menu");
+            const adminBtn = document.getElementById('admin-btn');
+            const studentBtn = document.getElementById('student-btn');
+            const loginForm = document.getElementById('login-form');
+            const usernameInput = document.getElementById('username');
+            let selectedRole = 'admin';
+
+            // Mobile menu logic
+            hamburger.addEventListener("click", () => {
+                hamburger.classList.toggle("active");
+                navMenu.classList.toggle("active");
+            });
+
+            // Login form logic
+            adminBtn.addEventListener('click', () => {
+                selectedRole = 'admin';
+                adminBtn.classList.add('active');
+                studentBtn.classList.remove('active');
+                usernameInput.value = 'admin_user';
+            });
+
+            studentBtn.addEventListener('click', () => {
+                selectedRole = 'student';
+                studentBtn.classList.add('active');
+                adminBtn.classList.remove('active');
+                usernameInput.value = 'student_user';
+            });
+
+            loginForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                if (selectedRole === 'admin') {
+                    window.location.href = 'admin-dashboard.html';
+                } else {
+                    window.location.href = 'student-dashboard.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

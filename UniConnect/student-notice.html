@@ -1,0 +1,320 @@
+<!-- 
+    File: student-notice.html
+    Project: UniConnect
+    Description: Page for students to view latest and archived notices.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notice Board - UniConnect</title>
+    
+    <!-- Google Fonts: Poppins for headings, Roboto for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Internal CSS for the dashboard -->
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #e67e22;
+            --primary-light: #f39c12;
+            --white-color: #ffffff;
+            --dark-color: #2c3e50;
+            --text-color: #34495e;
+            --light-gray-color: #f4f7fa;
+            --border-color: #ecf0f1;
+            --sidebar-bg: #ffffff;
+            --sidebar-width: 260px;
+            --heading-font: 'Poppins', sans-serif;
+            --body-font: 'Roboto', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--body-font); background-color: var(--light-gray-color); color: var(--text-color); }
+
+        /* --- Main Layout --- */
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            position: fixed; top: 0; left: 0; height: 100%; z-index: 1000;
+            transition: transform 0.3s ease-in-out;
+        }
+        .sidebar-profile { padding: 30px; text-align: center; border-bottom: 1px solid var(--border-color); }
+        .sidebar-profile img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-color); margin-bottom: 10px; }
+        .sidebar-profile h3 { font-size: 1.2rem; color: var(--dark-color); }
+        .sidebar-profile p { font-size: 0.9rem; color: var(--text-color); margin-bottom: 10px; }
+        .view-profile-link { font-size: 0.8rem; color: var(--primary-color); text-decoration: none; font-weight: 500; }
+        .view-profile-link:hover { text-decoration: underline; }
+        .sidebar-nav { padding: 20px 0; }
+        .sidebar-nav ul { list-style: none; }
+        .sidebar-nav a { display: flex; align-items: center; gap: 15px; padding: 15px 30px; color: var(--text-color); text-decoration: none; font-weight: 500; transition: all 0.3s ease; border-left: 4px solid transparent; }
+        .sidebar-nav a i { font-size: 1.2rem; width: 20px; text-align: center; }
+        .sidebar-nav a:hover { background-color: var(--light-gray-color); color: var(--primary-color); }
+        .sidebar-nav a.active { background-color: #fdf2e9; color: var(--primary-color); border-left-color: var(--primary-color); }
+
+        /* --- Main Content --- */
+        .main-content { flex-grow: 1; margin-left: var(--sidebar-width); padding: 30px; transition: margin-left 0.3s ease-in-out; }
+
+        /* --- Header --- */
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header-left { display: flex; align-items: center; gap: 20px; }
+        .hamburger-menu { font-size: 1.5rem; cursor: pointer; color: var(--dark-color); }
+        .dashboard-header h1 { font-size: 1.8rem; color: var(--dark-color); }
+        .header-right { display: flex; align-items: center; }
+        .header-right a { font-size: 1.5rem; color: var(--text-color); margin-left: 20px; text-decoration: none; }
+        .profile-dropdown { display: flex; align-items: center; cursor: pointer; }
+        .profile-dropdown i.fa-angle-down { font-size: 1rem; margin-left: 5px; }
+
+        /* --- Notice Board Page Styles --- */
+        .section-title {
+            font-family: var(--heading-font);
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .notice-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .notice-item {
+            background-color: var(--white-color);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+        }
+        
+        .notice-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            padding-top: 5px;
+        }
+
+        .notice-content {
+            flex-grow: 1;
+        }
+        
+        .notice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        .notice-title {
+            font-family: var(--heading-font);
+            font-size: 1.2rem;
+            color: var(--dark-color);
+        }
+        .category-tag {
+            background-color: var(--light-gray-color);
+            color: var(--text-color);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .notice-description {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .notice-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .due-date {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #e74c3c;
+        }
+        .download-btn {
+            padding: 8px 16px;
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+        .download-btn:hover {
+            background-color: var(--primary-light);
+        }
+        .download-btn i {
+            margin-right: 5px;
+        }
+
+        /* Archived Notices */
+        .archived .notice-item {
+            opacity: 0.7;
+            background-color: #f8f9f9;
+        }
+        .archived .due-date {
+            color: var(--text-color);
+            text-decoration: line-through;
+        }
+
+        /* --- Responsive & Sidebar Toggle --- */
+        body.sidebar-collapsed .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+        body.sidebar-collapsed .main-content { margin-left: 0; }
+        @media(max-width: 992px) {
+            .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+            .main-content { margin-left: 0; }
+            body.sidebar-open .sidebar { transform: translateX(0); }
+        }
+        @media(max-width: 768px) {
+            .notice-header { flex-direction: column; align-items: flex-start; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- ======================= Sidebar ======================= -->
+        <aside class="sidebar">
+            <div class="sidebar-profile">
+                <img src="https://placehold.co/100x100/e67e22/ffffff?text=CT" alt="Profile Picture">
+                <h3>Chitransh Tripathi</h3>
+                <p>5th Sem, CSE</p>
+                <a href="student-profile.html" class="view-profile-link">View Profile</a>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="student-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="student-timetable.html"><i class="fas fa-calendar-alt"></i> Timetable</a></li>
+                    <li><a href="student-attendance.html"><i class="fas fa-check-circle"></i> Attendance</a></li>
+                    <li><a href="student-assignments.html"><i class="fas fa-book-open"></i> Assignments</a></li>
+                    <li><a href="student-results.html"><i class="fas fa-poll"></i> Results</a></li>
+                    <li><a href="student-notice.html" class="active"><i class="fas fa-bullhorn"></i> Notice Board</a></li>
+                    <li><a href="student-library.html"><i class="fas fa-book-reader"></i> Library</a></li>
+                    <li><a href="student-calendar.html"><i class="fas fa-calendar-week"></i> Events Calendar</a></li>
+                    <li><a href="faculty-directory.html"><i class="fas fa-users"></i> Faculty Directory</a></li>
+                    <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+        </aside>
+
+        <!-- ======================= Main Content ======================= -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <i class="fas fa-bars hamburger-menu"></i>
+                    <h1>Notice Board</h1>
+                </div>
+                <div class="header-right">
+                    <a href="#"><i class="fas fa-bell"></i></a>
+                    <a href="#" class="profile-dropdown">
+                        <i class="fas fa-user-circle"></i>
+                        <i class="fas fa-angle-down"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Latest Notices Section -->
+            <section class="latest-notices">
+                <h2 class="section-title">Latest Notices</h2>
+                <div class="notice-list">
+                    <!-- Notice 1: Exam -->
+                    <div class="notice-item">
+                        <i class="fas fa-file-alt notice-icon"></i>
+                        <div class="notice-content">
+                            <div class="notice-header">
+                                <h3 class="notice-title">Mid-Term Examination Schedule</h3>
+                                <span class="category-tag">Exams</span>
+                            </div>
+                            <p class="notice-description">The schedule for the upcoming 5th Semester Mid-Term examinations has been released. Please check the attached PDF for detailed timings and subjects.</p>
+                            <div class="notice-footer">
+                                <span class="due-date">Last Date to apply for re-evaluation: 30 Sep 2025</span>
+                                <a href="#" class="download-btn"><i class="fas fa-download"></i> Download PDF</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Notice 2: Fees -->
+                     <div class="notice-item">
+                        <i class="fas fa-rupee-sign notice-icon"></i>
+                        <div class="notice-content">
+                            <div class="notice-header">
+                                <h3 class="notice-title">Semester Fee Payment</h3>
+                                <span class="category-tag">Fees</span>
+                            </div>
+                            <p class="notice-description">All students are reminded to pay their semester fees through the online portal. A late fee will be applicable after the due date.</p>
+                            <div class="notice-footer">
+                                <span class="due-date">Last Date: 25 Aug 2025</span>
+                                <a href="#" class="download-btn"><i class="fas fa-external-link-alt"></i> Go to Portal</a>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Notice 3: Scholarship -->
+                     <div class="notice-item">
+                        <i class="fas fa-graduation-cap notice-icon"></i>
+                        <div class="notice-content">
+                            <div class="notice-header">
+                                <h3 class="notice-title">National Scholarship Program</h3>
+                                <span class="category-tag">Scholarship</span>
+                            </div>
+                            <p class="notice-description">Applications are open for the National Scholarship Program for meritorious students. Check the eligibility criteria in the attached document.</p>
+                            <div class="notice-footer">
+                                <span class="due-date">Last Date to Apply: 15 Sep 2025</span>
+                                <a href="#" class="download-btn"><i class="fas fa-download"></i> Download Info</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Archived Notices Section -->
+            <section class="archived" style="margin-top: 40px;">
+                <h2 class="section-title">Archived Notices</h2>
+                <div class="notice-list">
+                    <!-- Notice 4: Holiday -->
+                    <div class="notice-item">
+                        <i class="fas fa-calendar-check notice-icon"></i>
+                        <div class="notice-content">
+                            <div class="notice-header">
+                                <h3 class="notice-title">Holiday Declaration</h3>
+                                <span class="category-tag">Holiday</span>
+                            </div>
+                            <p class="notice-description">The institute will remain closed on 15th August 2025 on account of Independence Day.</p>
+                             <div class="notice-footer">
+                                <span class="due-date">Date: 15 Aug 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript for dynamic sidebar -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger-menu');
+            const body = document.querySelector('body');
+
+            hamburger.addEventListener('click', () => {
+                if (window.innerWidth <= 992) { body.classList.toggle('sidebar-open'); } 
+                else { body.classList.toggle('sidebar-collapsed'); }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!-- 
+    File: student-results.html
+    Project: UniConnect
+    Description: Page for students to view their academic results.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - UniConnect</title>
+    
+    <!-- Google Fonts: Poppins for headings, Roboto for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Internal CSS for the dashboard -->
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #e67e22;
+            --primary-light: #f39c12;
+            --white-color: #ffffff;
+            --dark-color: #2c3e50;
+            --text-color: #34495e;
+            --light-gray-color: #f4f7fa;
+            --border-color: #ecf0f1;
+            --sidebar-bg: #ffffff;
+            --sidebar-width: 260px;
+            --danger-color: #e74c3c;
+            --success-color: #2ecc71;
+            --heading-font: 'Poppins', sans-serif;
+            --body-font: 'Roboto', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--body-font); background-color: var(--light-gray-color); color: var(--text-color); }
+
+        /* --- Main Layout --- */
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            position: fixed; top: 0; left: 0; height: 100%; z-index: 1000;
+            transition: transform 0.3s ease-in-out;
+        }
+        .sidebar-profile { padding: 30px; text-align: center; border-bottom: 1px solid var(--border-color); }
+        .sidebar-profile img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-color); margin-bottom: 10px; }
+        .sidebar-profile h3 { font-size: 1.2rem; color: var(--dark-color); }
+        .sidebar-profile p { font-size: 0.9rem; color: var(--text-color); margin-bottom: 10px; }
+        .view-profile-link { font-size: 0.8rem; color: var(--primary-color); text-decoration: none; font-weight: 500; }
+        .view-profile-link:hover { text-decoration: underline; }
+        .sidebar-nav { padding: 20px 0; }
+        .sidebar-nav ul { list-style: none; }
+        .sidebar-nav a { display: flex; align-items: center; gap: 15px; padding: 15px 30px; color: var(--text-color); text-decoration: none; font-weight: 500; transition: all 0.3s ease; border-left: 4px solid transparent; }
+        .sidebar-nav a i { font-size: 1.2rem; width: 20px; text-align: center; }
+        .sidebar-nav a:hover { background-color: var(--light-gray-color); color: var(--primary-color); }
+        .sidebar-nav a.active { background-color: #fdf2e9; color: var(--primary-color); border-left-color: var(--primary-color); }
+
+        /* --- Main Content --- */
+        .main-content { flex-grow: 1; margin-left: var(--sidebar-width); padding: 30px; transition: margin-left 0.3s ease-in-out; }
+
+        /* --- Header --- */
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header-left { display: flex; align-items: center; gap: 20px; }
+        .hamburger-menu { font-size: 1.5rem; cursor: pointer; color: var(--dark-color); }
+        .dashboard-header h1 { font-size: 1.8rem; color: var(--dark-color); }
+        .header-right { display: flex; align-items: center; }
+        .header-right a { font-size: 1.5rem; color: var(--text-color); margin-left: 20px; text-decoration: none; }
+        .profile-dropdown { display: flex; align-items: center; cursor: pointer; }
+        .profile-dropdown i.fa-angle-down { font-size: 1rem; margin-left: 5px; }
+
+        /* --- Results Page Specific Styles --- */
+        .card { background-color: var(--white-color); padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        .card-header { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color); }
+        .card-header h3 { font-size: 1.2rem; color: var(--dark-color); }
+
+        /* Tabs Styles */
+        .tabs { display: flex; gap: 10px; border-bottom: 2px solid var(--border-color); margin-bottom: 20px; flex-wrap: wrap; }
+        .tab-btn { padding: 10px 20px; border: none; background: none; cursor: pointer; font-family: var(--heading-font); font-size: 1rem; color: var(--text-color); position: relative; border-bottom: 3px solid transparent; }
+        .tab-btn.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Table Styles */
+        .results-table { width: 100%; border-collapse: collapse; }
+        .results-table th, .results-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        .results-table thead { background-color: var(--light-gray-color); }
+        .results-table th { font-family: var(--heading-font); font-weight: 600; }
+        .results-table tbody tr:last-child td { border-bottom: none; }
+        .results-table .fail { color: var(--danger-color); font-weight: bold; }
+
+        /* Summary Section */
+        .result-summary { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-around; text-align: center; }
+        .summary-item h4 { font-size: 1rem; color: var(--text-color); margin-bottom: 5px; }
+        .summary-item p { font-size: 1.5rem; font-weight: 700; color: var(--dark-color); }
+        .summary-item p.fail { color: var(--danger-color); }
+        .summary-item p.pass { color: var(--success-color); }
+
+        /* End Sem Table */
+        .endsem-table th, .endsem-table td { text-align: center; }
+        .endsem-table .subject-name { text-align: left; }
+
+        /* --- Responsive & Sidebar Toggle --- */
+        body.sidebar-collapsed .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+        body.sidebar-collapsed .main-content { margin-left: 0; }
+        @media(max-width: 992px) {
+            .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+            .main-content { margin-left: 0; }
+            body.sidebar-open .sidebar { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- ======================= Sidebar ======================= -->
+        <aside class="sidebar">
+            <div class="sidebar-profile">
+                <img src="https://placehold.co/100x100/e67e22/ffffff?text=CT" alt="Profile Picture">
+                <h3>Chitransh Tripathi</h3>
+                <p>5th Sem, CSE</p>
+                <a href="student-profile.html" class="view-profile-link">View Profile</a>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="student-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="student-timetable.html"><i class="fas fa-calendar-alt"></i> Timetable</a></li>
+                    <li><a href="student-attendance.html"><i class="fas fa-check-circle"></i> Attendance</a></li>
+                    <li><a href="student-assignments.html"><i class="fas fa-book-open"></i> Assignments</a></li>
+                    <li><a href="student-results.html" class="active"><i class="fas fa-poll"></i> Results</a></li>
+                    <li><a href="student-notice.html"><i class="fas fa-bullhorn"></i> Notice Board</a></li>
+                    <li><a href="student-library.html"><i class="fas fa-book-reader"></i> Library</a></li>
+                    <li><a href="student-calendar.html"><i class="fas fa-calendar-week"></i> Events Calendar</a></li>
+                    <li><a href="faculty-directory.html"><i class="fas fa-users"></i> Faculty Directory</a></li>
+                    <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+        </aside>
+
+        <!-- ======================= Main Content ======================= -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <i class="fas fa-bars hamburger-menu"></i>
+                    <h1>Results</h1>
+                </div>
+                <div class="header-right">
+                    <a href="#"><i class="fas fa-bell"></i></a>
+                    <a href="#" class="profile-dropdown">
+                        <i class="fas fa-user-circle"></i>
+                        <i class="fas fa-angle-down"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Semester Tabs -->
+            <div class="tabs semester-tabs">
+                <button class="tab-btn active" data-tab="sem5">5th Sem</button>
+                <button class="tab-btn" data-tab="sem4">4th Sem</button>
+                <button class="tab-btn" data-tab="sem3">3rd Sem</button>
+                <button class="tab-btn" data-tab="sem2">2nd Sem</button>
+                <button class="tab-btn" data-tab="sem1">1st Sem</button>
+            </div>
+
+            <!-- 5th Semester Content -->
+            <div id="sem5" class="tab-content active">
+                <div class="card">
+                    <div class="card-header"><h3>5th Semester Class Tests</h3></div>
+                    <div class="tabs ct-tabs-sem5">
+                        <button class="tab-btn active" data-tab="sem5-ct1">CT 1</button>
+                        <button class="tab-btn" data-tab="sem5-ct2">CT 2</button>
+                    </div>
+                    <div id="sem5-ct1" class="tab-content active"></div>
+                    <div id="sem5-ct2" class="tab-content"></div>
+                </div>
+            </div>
+
+            <!-- 4th Semester Content -->
+            <div id="sem4" class="tab-content">
+                 <div class="card">
+                    <div class="card-header"><h3>4th Semester Results</h3></div>
+                     <div class="tabs ct-tabs-sem4">
+                        <button class="tab-btn active" data-tab="sem4-ct1">CT 1</button>
+                        <button class="tab-btn" data-tab="sem4-ct2">CT 2</button>
+                        <button class="tab-btn" data-tab="sem4-endsem">End Sem</button>
+                    </div>
+                    <div id="sem4-ct1" class="tab-content active"></div>
+                    <div id="sem4-ct2" class="tab-content"></div>
+                    <div id="sem4-endsem" class="tab-content"></div>
+                </div>
+            </div>
+            
+            <!-- Other Semesters Placeholders -->
+            <div id="sem3" class="tab-content"><div class="card"><p>No results available for 3rd Semester.</p></div></div>
+            <div id="sem2" class="tab-content"><div class="card"><p>No results available for 2nd Semester.</p></div></div>
+            <div id="sem1" class="tab-content"><div class="card"><p>No results available for 1st Semester.</p></div></div>
+        </main>
+    </div>
+
+    <!-- JavaScript for dynamic sidebar and tabs -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Sidebar Logic ---
+            const hamburger = document.querySelector('.hamburger-menu');
+            const body = document.querySelector('body');
+            hamburger.addEventListener('click', () => {
+                if (window.innerWidth <= 992) { body.classList.toggle('sidebar-open'); } 
+                else { body.classList.toggle('sidebar-collapsed'); }
+            });
+
+            // --- Tab Logic ---
+            function setupTabs(containerSelector) {
+                const tabs = document.querySelectorAll(`${containerSelector} .tab-btn`);
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        // Deactivate sibling tabs
+                        tab.parentElement.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+                        tab.classList.add('active');
+                        
+                        // Deactivate sibling content
+                        const contentContainer = tab.parentElement.nextElementSibling;
+                        contentContainer.parentElement.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                        
+                        // Activate target content
+                        document.getElementById(tab.dataset.tab).classList.add('active');
+                    });
+                });
+            }
+            setupTabs('.semester-tabs');
+            setupTabs('.ct-tabs-sem5');
+            setupTabs('.ct-tabs-sem4');
+
+            // --- Dynamic Content Population ---
+            async function loadResults() {
+                try {
+                    const response = await fetch('results.json');
+                    if (!response.ok) throw new Error('Network response was not ok.');
+                    const resultsData = await response.json();
+
+                    // Populate 5th Sem
+                    document.getElementById('sem5-ct1').innerHTML = generateCtTable(resultsData.sem5.ct1);
+                    document.getElementById('sem5-ct2').innerHTML = generateCtTable(resultsData.sem5.ct2);
+
+                    // Populate 4th Sem
+                    document.getElementById('sem4-ct1').innerHTML = generateCtTable(resultsData.sem4.ct1);
+                    document.getElementById('sem4-ct2').innerHTML = generateCtTable(resultsData.sem4.ct2);
+                    document.getElementById('sem4-endsem').innerHTML = generateEndSemTable(resultsData.sem4.endSem);
+
+                } catch (error) {
+                    console.error('Failed to load results:', error);
+                    document.querySelector('.main-content').innerHTML = '<p>Error loading results data. Please try again later.</p>';
+                }
+            }
+            
+            function generateCtTable(data) {
+                if (!data || !data.subjects) return '<p>No data available.</p>';
+                let totalObtained = 0;
+                let totalMax = 0;
+                let isFail = false;
+                
+                let tableRows = data.subjects.map(s => {
+                    totalObtained += s.obtained;
+                    totalMax += s.total;
+                    const failClass = s.obtained < data.passingMark ? 'fail' : '';
+                    if (failClass) isFail = true;
+                    return `<tr><td>${s.name}</td><td>${s.total}</td><td class="${failClass}">${s.obtained}</td></tr>`;
+                }).join('');
+
+                const percentage = totalMax > 0 ? ((totalObtained / totalMax) * 100).toFixed(2) : 0;
+                const resultStatus = isFail ? '<p class="fail">FAIL</p>' : '<p class="pass">PASS</p>';
+                
+                return `
+                    <table class="results-table">
+                        <thead><tr><th>Subject</th><th>Total Marks</th><th>Marks Obtained</th></tr></thead>
+                        <tbody>${tableRows}</tbody>
+                    </table>
+                    <div class="result-summary">
+                        <div class="summary-item"><h4>Total</h4><p>${totalObtained} / ${totalMax}</p></div>
+                        <div class="summary-item"><h4>Percentage</h4><p>${percentage}%</p></div>
+                        <div class="summary-item"><h4>Result</h4>${resultStatus}</div>
+                    </div>`;
+            }
+
+            function generateEndSemTable(data) {
+                 if (!data || !data.subjects) return '<p>No data available.</p>';
+                let grandTotalObt = 0;
+                let grandTotalMax = 0;
+
+                let tableRows = data.subjects.map(s => {
+                    const totalObt = (s.endSemObt || 0) + (s.ctObt || 0) + (s.taObt || 0);
+                    const totalMax = (s.endSemMax || 0) + (s.ctMax || 0) + (s.taMax || 0);
+                    grandTotalObt += totalObt;
+                    grandTotalMax += totalMax;
+                    return `
+                        <tr>
+                            <td class="subject-name">${s.name}</td>
+                            <td>${s.endSemMax || '-'}</td><td>${s.endSemObt || '-'}</td>
+                            <td>${s.ctMax || '-'}</td><td>${s.ctObt || '-'}</td>
+                            <td>${s.taMax || '-'}</td><td>${s.taObt || '-'}</td>
+                            <td>${totalMax}</td><td>${totalObt}</td>
+                        </tr>`;
+                }).join('');
+
+                return `
+                    <table class="results-table endsem-table">
+                         <thead>
+                            <tr>
+                                <th rowspan="2" class="subject-name">Subject</th>
+                                <th colspan="2">End Sem</th><th colspan="2">CT</th>
+                                <th colspan="2">TA</th><th colspan="2">Total</th>
+                            </tr>
+                            <tr>
+                                <th>MAX</th><th>OBT</th><th>MAX</th><th>OBT</th>
+                                <th>MAX</th><th>OBT</th><th>MAX</th><th>OBT</th>
+                            </tr>
+                        </thead>
+                        <tbody>${tableRows}</tbody>
+                    </table>
+                    <div class="result-summary">
+                        <div class="summary-item"><h4>Total Marks</h4><p>${grandTotalObt} / ${grandTotalMax}</p></div>
+                        <div class="summary-item"><h4>Percentage</h4><p>${((grandTotalObt/grandTotalMax)*100).toFixed(2)}%</p></div>
+                    </div>`;
+            }
+
+            loadResults();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!-- 
+    File: faculty-directory.html
+    Project: UniConnect
+    Description: Page for students to view faculty information.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Directory - UniConnect</title>
+    
+    <!-- Google Fonts: Poppins for headings, Roboto for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Internal CSS for the dashboard -->
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #e67e22;
+            --primary-light: #f39c12;
+            --white-color: #ffffff;
+            --dark-color: #2c3e50;
+            --text-color: #34495e;
+            --light-gray-color: #f4f7fa;
+            --border-color: #ecf0f1;
+            --sidebar-bg: #ffffff;
+            --sidebar-width: 260px;
+            --heading-font: 'Poppins', sans-serif;
+            --body-font: 'Roboto', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--body-font); background-color: var(--light-gray-color); color: var(--text-color); }
+
+        /* --- Main Layout --- */
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            position: fixed; top: 0; left: 0; height: 100%; z-index: 1000;
+            transition: transform 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar-profile { padding: 30px; text-align: center; border-bottom: 1px solid var(--border-color); }
+        .sidebar-profile img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-color); margin-bottom: 10px; }
+        .sidebar-profile h3 { font-size: 1.2rem; color: var(--dark-color); }
+        .sidebar-profile p { font-size: 0.9rem; color: var(--text-color); margin-bottom: 10px; }
+        .view-profile-link { font-size: 0.8rem; color: var(--primary-color); text-decoration: none; font-weight: 500; }
+        .view-profile-link:hover { text-decoration: underline; }
+        .sidebar-nav { padding: 20px 0; flex-grow: 1; overflow-y: auto; }
+        .sidebar-nav ul { list-style: none; }
+        .sidebar-nav a { display: flex; align-items: center; gap: 15px; padding: 15px 30px; color: var(--text-color); text-decoration: none; font-weight: 500; transition: all 0.3s ease; border-left: 4px solid transparent; }
+        .sidebar-nav a i { font-size: 1.2rem; width: 20px; text-align: center; }
+        .sidebar-nav a:hover { background-color: var(--light-gray-color); color: var(--primary-color); }
+        .sidebar-nav a.active { background-color: #fdf2e9; color: var(--primary-color); border-left-color: var(--primary-color); }
+
+        /* --- Main Content --- */
+        .main-content { flex-grow: 1; margin-left: var(--sidebar-width); padding: 30px; transition: margin-left 0.3s ease-in-out; }
+
+        /* --- Header --- */
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header-left { display: flex; align-items: center; gap: 20px; }
+        .hamburger-menu { font-size: 1.5rem; cursor: pointer; color: var(--dark-color); }
+        .dashboard-header h1 { font-size: 1.8rem; color: var(--dark-color); }
+        .header-right { display: flex; align-items: center; }
+        .header-right a { font-size: 1.5rem; color: var(--text-color); margin-left: 20px; text-decoration: none; }
+        .profile-dropdown { display: flex; align-items: center; cursor: pointer; }
+        .profile-dropdown i.fa-angle-down { font-size: 1rem; margin-left: 5px; }
+
+        /* --- Faculty Directory Page Styles --- */
+        .directory-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .filter-buttons button {
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            background-color: var(--white-color);
+            color: var(--text-color);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-buttons button.active {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            border-color: var(--primary-color);
+        }
+        .search-form {
+            display: flex;
+            width: 100%;
+            max-width: 300px;
+        }
+        .search-input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px 0 0 8px;
+            font-size: 1rem;
+        }
+        .search-btn {
+            padding: 10px 15px;
+            border: none;
+            background-color: var(--dark-color);
+            color: var(--white-color);
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+        }
+        
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .faculty-card {
+            background-color: var(--white-color);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .faculty-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .faculty-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .faculty-name {
+            font-family: var(--heading-font);
+            font-size: 1.3rem;
+            color: var(--dark-color);
+        }
+        .faculty-designation {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .faculty-contact {
+            list-style: none;
+            font-size: 0.9rem;
+        }
+        .faculty-contact li {
+            margin-bottom: 8px;
+        }
+        .faculty-contact i {
+            margin-right: 8px;
+            color: var(--text-color);
+        }
+
+        /* --- Responsive & Sidebar Toggle --- */
+        body.sidebar-collapsed .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+        body.sidebar-collapsed .main-content { margin-left: 0; }
+        @media(max-width: 992px) {
+            .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+            .main-content { margin-left: 0; }
+            body.sidebar-open .sidebar { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- ======================= Sidebar ======================= -->
+        <aside class="sidebar">
+            <div class="sidebar-profile">
+                <img src="https://placehold.co/100x100/e67e22/ffffff?text=CT" alt="Profile Picture">
+                <h3>Chitransh Tripathi</h3>
+                <p>5th Sem, CSE</p>
+                <a href="student-profile.html" class="view-profile-link">View Profile</a>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="student-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="student-profile.html"><i class="fas fa-user"></i> My Profile</a></li>
+                    <li><a href="student-timetable.html"><i class="fas fa-calendar-alt"></i> Timetable</a></li>
+                    <li><a href="student-attendance.html"><i class="fas fa-check-circle"></i> Attendance</a></li>
+                    <li><a href="student-assignments.html"><i class="fas fa-book-open"></i> Assignments</a></li>
+                    <li><a href="student-results.html"><i class="fas fa-poll"></i> Results</a></li>
+                    <li><a href="student-notice.html"><i class="fas fa-bullhorn"></i> Notice Board</a></li>
+                    <li><a href="student-library.html"><i class="fas fa-book-reader"></i> Library</a></li>
+                    <li><a href="student-calendar.html"><i class="fas fa-calendar-week"></i> Events Calendar</a></li>
+                    <li><a href="faculty-directory.html" class="active"><i class="fas fa-users"></i> Faculty Directory</a></li>
+                    <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- ======================= Main Content ======================= -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <i class="fas fa-bars hamburger-menu"></i>
+                    <h1>Faculty Directory</h1>
+                </div>
+                <div class="header-right">
+                    <a href="#"><i class="fas fa-bell"></i></a>
+                    <a href="#" class="profile-dropdown">
+                        <i class="fas fa-user-circle"></i>
+                        <i class="fas fa-angle-down"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Controls -->
+            <div class="directory-controls">
+                <div class="filter-buttons">
+                    <button class="active" data-filter="all">All</button>
+                    <button data-filter="CSE">CSE</button>
+                    <button data-filter="ME">Mechanical</button>
+                    <button data-filter="CE">Civil</button>
+                </div>
+                <form class="search-form">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search by name...">
+                    <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+
+            <!-- Faculty Grid -->
+            <div class="faculty-grid" id="faculty-grid">
+                <!-- Faculty cards will be dynamically inserted here by JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript for dynamic sidebar, filtering, and search -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Sidebar Logic ---
+            const hamburger = document.querySelector('.hamburger-menu');
+            const body = document.querySelector('body');
+            hamburger.addEventListener('click', () => {
+                if (window.innerWidth <= 992) { body.classList.toggle('sidebar-open'); } 
+                else { body.classList.toggle('sidebar-collapsed'); }
+            });
+
+            // --- Faculty Data ---
+            const facultyData = [
+                { name: 'Dr. Apurv Verma', designation: 'HOD, CSE', department: 'CSE', email: 'apurv.v@test.com', photo: 'https://placehold.co/120x120/3498db/ffffff?text=AV' },
+                { name: 'Mr. Deepak Rao Khadatkar', designation: 'Asst. Professor, CSE', department: 'CSE', email: 'deepak.rk@test.com', photo: 'https://placehold.co/120x120/2ecc71/ffffff?text=DRK' },
+                { name: 'Dr. Yogesh Kumar Rathore', designation: 'Asst. Professor, CSE', department: 'CSE', email: 'yogesh.kr@test.com', photo: 'https://placehold.co/120x120/e74c3c/ffffff?text=YKR' },
+                { name: 'Dr. Rakesh Singh Dhundhel', designation: 'Asst. Professor, CSE', department: 'CSE', email: 'rakesh.sd@test.com', photo: 'https://placehold.co/120x120/f1c40f/ffffff?text=RSD' },
+                { name: 'Dr. Anant Kumar', designation: 'Professor, ME', department: 'ME', email: 'anant.k@test.com', photo: 'https://placehold.co/120x120/9b59b6/ffffff?text=AK' },
+                { name: 'Dr. Priya Sharma', designation: 'Professor, CE', department: 'CE', email: 'priya.s@test.com', photo: 'https://placehold.co/120x120/1abc9c/ffffff?text=PS' }
+            ];
+
+            const facultyGrid = document.getElementById('faculty-grid');
+            const filterButtons = document.querySelectorAll('.filter-buttons button');
+            const searchInput = document.getElementById('search-input');
+
+            // --- Function to display faculty ---
+            function displayFaculty(facultyArray) {
+                facultyGrid.innerHTML = '';
+                if (facultyArray.length === 0) {
+                    facultyGrid.innerHTML = '<p>No faculty found.</p>';
+                    return;
+                }
+                facultyArray.forEach(faculty => {
+                    const card = `
+                        <div class="faculty-card" data-department="${faculty.department}">
+                            <img src="${faculty.photo}" alt="${faculty.name}" class="faculty-photo">
+                            <h3 class="faculty-name">${faculty.name}</h3>
+                            <p class="faculty-designation">${faculty.designation}</p>
+                            <ul class="faculty-contact">
+                                <li><i class="fas fa-envelope"></i> ${faculty.email}</li>
+                                <li><i class="fas fa-building"></i> Dept. of ${faculty.department}</li>
+                            </ul>
+                        </div>
+                    `;
+                    facultyGrid.innerHTML += card;
+                });
+            }
+
+            // --- Initial Display ---
+            displayFaculty(facultyData);
+
+            // --- Filter Logic ---
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const filter = button.dataset.filter;
+                    const filteredFaculty = (filter === 'all') 
+                        ? facultyData 
+                        : facultyData.filter(f => f.department === filter);
+                    
+                    displayFaculty(filteredFaculty);
+                });
+            });
+
+            // --- Search Logic ---
+            searchInput.addEventListener('input', () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                const searchedFaculty = facultyData.filter(f => f.name.toLowerCase().includes(searchTerm));
+                
+                // Deactivate filter buttons when searching
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                document.querySelector('.filter-buttons button[data-filter="all"]').classList.add('active');
+
+                displayFaculty(searchedFaculty);
+            });
+            document.querySelector('.search-form').addEventListener('submit', e => e.preventDefault());
+
+        });
+    </script>
+</body>
+</html>

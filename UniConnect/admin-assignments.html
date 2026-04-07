@@ -1,0 +1,310 @@
+<!-- 
+    File: admin-assignments.html
+    Project: UniConnect
+    Description: Page for class in-charge to upload and manage assignments.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Assignments - UniConnect</title>
+    
+    <!-- Google Fonts: Poppins for headings, Roboto for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Internal CSS for the dashboard -->
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #e67e22;
+            --primary-light: #f39c12;
+            --white-color: #ffffff;
+            --dark-color: #2c3e50;
+            --text-color: #34495e;
+            --light-gray-color: #f4f7fa;
+            --border-color: #ecf0f1;
+            --sidebar-bg: #ffffff;
+            --sidebar-width: 260px;
+            --heading-font: 'Poppins', sans-serif;
+            --body-font: 'Roboto', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--body-font); background-color: var(--light-gray-color); color: var(--text-color); }
+
+        /* --- Main Layout --- */
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            position: fixed; top: 0; left: 0; height: 100%; z-index: 1000;
+            transition: transform 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar-profile { padding: 30px; text-align: center; border-bottom: 1px solid var(--border-color); }
+        .sidebar-profile img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-color); margin-bottom: 10px; }
+        .sidebar-profile h3 { font-size: 1.2rem; color: var(--dark-color); }
+        .sidebar-profile p { font-size: 0.9rem; color: var(--text-color); margin-bottom: 10px; }
+        .view-profile-link { font-size: 0.8rem; color: var(--primary-color); text-decoration: none; font-weight: 500; }
+        .view-profile-link:hover { text-decoration: underline; }
+        .sidebar-nav { padding: 20px 0; flex-grow: 1; overflow-y: auto; }
+        .sidebar-nav ul { list-style: none; }
+        .sidebar-nav a { display: flex; align-items: center; gap: 15px; padding: 15px 30px; color: var(--text-color); text-decoration: none; font-weight: 500; transition: all 0.3s ease; border-left: 4px solid transparent; }
+        .sidebar-nav a i { font-size: 1.2rem; width: 20px; text-align: center; }
+        .sidebar-nav a:hover { background-color: var(--light-gray-color); color: var(--primary-color); }
+        .sidebar-nav a.active { background-color: #fdf2e9; color: var(--primary-color); border-left-color: var(--primary-color); }
+
+        /* --- Main Content --- */
+        .main-content { flex-grow: 1; margin-left: var(--sidebar-width); padding: 30px; transition: margin-left 0.3s ease-in-out; }
+
+        /* --- Header --- */
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header-left { display: flex; align-items: center; gap: 20px; }
+        .hamburger-menu { font-size: 1.5rem; cursor: pointer; color: var(--dark-color); }
+        .dashboard-header h1 { font-size: 1.8rem; color: var(--dark-color); }
+        .header-right { display: flex; align-items: center; }
+        .header-right a { font-size: 1.5rem; color: var(--text-color); margin-left: 20px; text-decoration: none; }
+        .profile-dropdown { display: flex; align-items: center; cursor: pointer; }
+        .profile-dropdown i.fa-angle-down { font-size: 1rem; margin-left: 5px; }
+
+        /* --- Assignments Page Styles --- */
+        .card {
+            background-color: var(--white-color);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .card-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .card-header h3 {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+        }
+
+        /* Form Styles */
+        .upload-form .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: var(--body-font);
+            font-size: 1rem;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        .submit-btn {
+            padding: 12px 30px;
+            border: none;
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            justify-self: end;
+        }
+        .submit-btn:hover {
+            background-color: var(--primary-light);
+        }
+
+        /* Table Styles */
+        .assignments-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .assignments-table th, .assignments-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .assignments-table thead {
+            background-color: var(--light-gray-color);
+        }
+        .assignments-table th {
+            font-family: var(--heading-font);
+            font-weight: 600;
+        }
+        .assignments-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .view-submissions-btn {
+            padding: 6px 12px;
+            background-color: var(--dark-color);
+            color: var(--white-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+        
+        /* --- Responsive & Sidebar Toggle --- */
+        body.sidebar-collapsed .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+        body.sidebar-collapsed .main-content { margin-left: 0; }
+        @media(max-width: 992px) {
+            .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+            .main-content { margin-left: 0; }
+            body.sidebar-open .sidebar { transform: translateX(0); }
+        }
+        @media(max-width: 768px) {
+            .upload-form .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- ======================= Sidebar ======================= -->
+        <aside class="sidebar">
+            <div class="sidebar-profile">
+                <img src="https://placehold.co/100x100/2c3e50/ffffff?text=AV" alt="Profile Picture">
+                <h3>Dr. Apurv Verma</h3>
+                <p>Class In-charge, 5th Sem</p>
+                <a href="admin-profile.html" class="view-profile-link">View Profile</a>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="admin-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="admin-manage-students.html"><i class="fas fa-users-cog"></i> Manage Students</a></li>
+                    <li><a href="admin-attendance.html"><i class="fas fa-check-circle"></i> Attendance</a></li>
+                    <li><a href="admin-assignments.html" class="active"><i class="fas fa-book-open"></i> Assignments</a></li>
+                    <li><a href="admin-results.html"><i class="fas fa-poll"></i> Results</a></li>
+                    <li><a href="admin-notices.html"><i class="fas fa-bullhorn"></i> Post Notice</a></li>
+                    <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- ======================= Main Content ======================= -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <i class="fas fa-bars hamburger-menu"></i>
+                    <h1>Manage Assignments</h1>
+                </div>
+                <div class="header-right">
+                    <a href="#"><i class="fas fa-bell"></i></a>
+                    <a href="#" class="profile-dropdown">
+                        <i class="fas fa-user-circle"></i>
+                        <i class="fas fa-angle-down"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Upload Assignment Card -->
+            <div class="card">
+                <div class="card-header"><h3>Upload New Assignment</h3></div>
+                <form class="upload-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="title">Assignment Title</label>
+                            <input type="text" id="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" required>
+                                <option value="cn">Computer Networks</option>
+                                <option value="flat">FLAT</option>
+                                <option value="mp">Micro Processor</option>
+                                <option value="cg">Computer Graphics</option>
+                                <option value="dap">Data Analytics with Python</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="due-date">Due Date</label>
+                            <input type="date" id="due-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="file">Assignment File (PDF/DOCX)</label>
+                            <input type="file" id="file" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="description">Description (Optional)</label>
+                            <textarea id="description"></textarea>
+                        </div>
+                        <div class="form-group full-width" style="align-items: flex-end;">
+                             <button type="submit" class="submit-btn">Upload Assignment</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Current Assignments Card -->
+            <div class="card">
+                <div class="card-header"><h3>Current Assignments</h3></div>
+                <table class="assignments-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Subject</th>
+                            <th>Due Date</th>
+                            <th>Submissions</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Assignment 3</td>
+                            <td>Computer Graphics</td>
+                            <td>25 Aug 2025</td>
+                            <td>45 / 60</td>
+                            <td><a href="#" class="view-submissions-btn">View Submissions</a></td>
+                        </tr>
+                        <tr>
+                            <td>Final Project Proposal</td>
+                            <td>Python</td>
+                            <td>28 Aug 2025</td>
+                            <td>30 / 60</td>
+                            <td><a href="#" class="view-submissions-btn">View Submissions</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JavaScript for dynamic sidebar -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger-menu');
+            const body = document.querySelector('body');
+
+            hamburger.addEventListener('click', () => {
+                if (window.innerWidth <= 992) { body.classList.toggle('sidebar-open'); } 
+                else { body.classList.toggle('sidebar-collapsed'); }
+            });
+        });
+    </script>
+</body>
+</html>

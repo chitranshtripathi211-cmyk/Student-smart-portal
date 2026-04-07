@@ -1,0 +1,274 @@
+<!-- 
+    File: admin-communications.html
+    Project: UniConnect
+    Description: Page for class in-charge to post notices and events.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices & Events - UniConnect</title>
+    
+    <!-- Google Fonts: Poppins for headings, Roboto for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Internal CSS for the dashboard -->
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #e67e22;
+            --primary-light: #f39c12;
+            --white-color: #ffffff;
+            --dark-color: #2c3e50;
+            --text-color: #34495e;
+            --light-gray-color: #f4f7fa;
+            --border-color: #ecf0f1;
+            --sidebar-bg: #ffffff;
+            --sidebar-width: 260px;
+            --heading-font: 'Poppins', sans-serif;
+            --body-font: 'Roboto', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--body-font); background-color: var(--light-gray-color); color: var(--text-color); }
+
+        /* --- Main Layout --- */
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            position: fixed; top: 0; left: 0; height: 100%; z-index: 1000;
+            transition: transform 0.3s ease-in-out;
+            display: flex; flex-direction: column;
+        }
+        .sidebar-profile { padding: 30px; text-align: center; border-bottom: 1px solid var(--border-color); }
+        .sidebar-profile img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-color); margin-bottom: 10px; }
+        .sidebar-profile h3 { font-size: 1.2rem; color: var(--dark-color); }
+        .sidebar-profile p { font-size: 0.9rem; color: var(--text-color); margin-bottom: 10px; }
+        .view-profile-link { font-size: 0.8rem; color: var(--primary-color); text-decoration: none; font-weight: 500; }
+        .view-profile-link:hover { text-decoration: underline; }
+        .sidebar-nav { padding: 20px 0; flex-grow: 1; overflow-y: auto; }
+        .sidebar-nav ul { list-style: none; }
+        .sidebar-nav a { display: flex; align-items: center; gap: 15px; padding: 15px 30px; color: var(--text-color); text-decoration: none; font-weight: 500; transition: all 0.3s ease; border-left: 4px solid transparent; }
+        .sidebar-nav a i { font-size: 1.2rem; width: 20px; text-align: center; }
+        .sidebar-nav a:hover { background-color: var(--light-gray-color); color: var(--primary-color); }
+        .sidebar-nav a.active { background-color: #fdf2e9; color: var(--primary-color); border-left-color: var(--primary-color); }
+
+        /* --- Main Content --- */
+        .main-content { flex-grow: 1; margin-left: var(--sidebar-width); padding: 30px; transition: margin-left 0.3s ease-in-out; }
+
+        /* --- Header --- */
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header-left { display: flex; align-items: center; gap: 20px; }
+        .hamburger-menu { font-size: 1.5rem; cursor: pointer; color: var(--dark-color); }
+        .dashboard-header h1 { font-size: 1.8rem; color: var(--dark-color); }
+        .header-right { display: flex; align-items: center; }
+        .header-right a { font-size: 1.5rem; color: var(--text-color); margin-left: 20px; text-decoration: none; }
+        .profile-dropdown { display: flex; align-items: center; cursor: pointer; }
+        .profile-dropdown i.fa-angle-down { font-size: 1rem; margin-left: 5px; }
+
+        /* --- Communications Page Styles --- */
+        .card { background-color: var(--white-color); padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        .card-header { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color); }
+        .card-header h3 { font-size: 1.2rem; color: var(--dark-color); }
+        
+        .tabs { display: flex; gap: 10px; border-bottom: 2px solid var(--border-color); margin-bottom: 20px; }
+        .tab-btn { padding: 10px 20px; border: none; background: none; cursor: pointer; font-family: var(--heading-font); font-size: 1rem; color: var(--text-color); position: relative; border-bottom: 3px solid transparent; }
+        .tab-btn.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { margin-bottom: 8px; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: var(--body-font); font-size: 1rem; }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .full-width { grid-column: 1 / -1; }
+        .submit-btn { padding: 12px 30px; border: none; background-color: var(--primary-color); color: var(--white-color); border-radius: 50px; font-weight: 500; cursor: pointer; transition: background-color 0.3s ease; justify-self: end; }
+        .submit-btn:hover { background-color: var(--primary-light); }
+
+        .item-list { list-style: none; }
+        .item-list li { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid var(--border-color); }
+        .item-list li:last-child { border-bottom: none; }
+        .item-list .delete-btn { color: var(--danger-color); cursor: pointer; }
+
+        /* --- Responsive & Sidebar Toggle --- */
+        body.sidebar-collapsed .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+        body.sidebar-collapsed .main-content { margin-left: 0; }
+        @media(max-width: 992px) {
+            .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+            .main-content { margin-left: 0; }
+            body.sidebar-open .sidebar { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- ======================= Sidebar ======================= -->
+        <aside class="sidebar">
+            <div class="sidebar-profile">
+                <img src="https://placehold.co/100x100/2c3e50/ffffff?text=AV" alt="Profile Picture">
+                <h3>Dr. Apurv Verma</h3>
+                <p>Class In-charge, 5th Sem</p>
+                <a href="admin-profile.html" class="view-profile-link">View Profile</a>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="admin-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="admin-manage-students.html"><i class="fas fa-users-cog"></i> Manage Students</a></li>
+                    <li><a href="admin-attendance.html"><i class="fas fa-check-circle"></i> Attendance</a></li>
+                    <li><a href="admin-assignments.html"><i class="fas fa-book-open"></i> Assignments</a></li>
+                    <li><a href="admin-results.html"><i class="fas fa-poll"></i> Results</a></li>
+                    <li><a href="admin-notices.html" class="active"><i class="fas fa-bullhorn"></i> Notices & Events</a></li>
+                    <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- ======================= Main Content ======================= -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <i class="fas fa-bars hamburger-menu"></i>
+                    <h1>Notices & Events</h1>
+                </div>
+                <div class="header-right">
+                    <a href="#"><i class="fas fa-bell"></i></a>
+                    <a href="#" class="profile-dropdown">
+                        <i class="fas fa-user-circle"></i>
+                        <i class="fas fa-angle-down"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Main Card with Tabs -->
+            <div class="card">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="notices">Post Notice</button>
+                    <button class="tab-btn" data-tab="events">Post Event</button>
+                </div>
+
+                <!-- Notices Tab -->
+                <div id="notices" class="tab-content active">
+                    <form>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="notice-title">Notice Title</label>
+                                <input type="text" id="notice-title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                <select id="category" required>
+                                    <option>Exams</option><option>Fees</option><option>Holiday</option><option>Scholarship</option><option>General</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="last-date">Last Date (Optional)</label>
+                                <input type="date" id="last-date">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="notice-desc">Description</label>
+                                <textarea id="notice-desc" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="notice-file">Attachment (Optional)</label>
+                                <input type="file" id="notice-file">
+                            </div>
+                            <div class="form-group" style="justify-content: flex-end;">
+                                <button type="submit" class="submit-btn">Post Notice</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Events Tab -->
+                <div id="events" class="tab-content">
+                    <form>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="event-title">Event Title</label>
+                                <input type="text" id="event-title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="event-date">Event Date & Time</label>
+                                <input type="datetime-local" id="event-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="event-poster">Poster Image</label>
+                                <input type="file" id="event-poster" accept="image/*" required>
+                            </div>
+                             <div class="form-group full-width">
+                                <label for="event-reg-link">Registration Link (Optional)</label>
+                                <input type="url" id="event-reg-link" placeholder="https://example.com/register">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="event-desc">Description</label>
+                                <textarea id="event-desc" required></textarea>
+                            </div>
+                            <div class="form-group full-width" style="align-items: flex-end;">
+                                <button type="submit" class="submit-btn">Post Event</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Current Communications -->
+            <div class="card">
+                <div class="card-header"><h3>Currently Active</h3></div>
+                <ul class="item-list">
+                    <li>
+                        <div><strong>Notice:</strong> Mid-Term Examination Schedule</div>
+                        <i class="fas fa-trash-alt delete-btn"></i>
+                    </li>
+                    <li>
+                        <div><strong>Event:</strong> Tech Fest 2025</div>
+                        <i class="fas fa-trash-alt delete-btn"></i>
+                    </li>
+                     <li>
+                        <div><strong>Notice:</strong> Semester Fee Payment</div>
+                        <i class="fas fa-trash-alt delete-btn"></i>
+                    </li>
+                </ul>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JavaScript for dynamic sidebar and tabs -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Sidebar Logic ---
+            const hamburger = document.querySelector('.hamburger-menu');
+            const body = document.querySelector('body');
+            hamburger.addEventListener('click', () => {
+                if (window.innerWidth <= 992) { body.classList.toggle('sidebar-open'); } 
+                else { body.classList.toggle('sidebar-collapsed'); }
+            });
+
+            // --- Tabs Logic ---
+            const tabs = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => item.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

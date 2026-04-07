@@ -1,0 +1,61 @@
+{
+    "sem5": {
+      "ct1": {
+        "subjects": [
+          {"name": "FLAT", "total": 40, "obtained": 30},
+          {"name": "Python", "total": 40, "obtained": 35},
+          {"name": "Computer Graphics", "total": 40, "obtained": 28},
+          {"name": "Computer Network", "total": 40, "obtained": 32},
+          {"name": "Micro Processor", "total": 40, "obtained": 25}
+        ],
+        "passingMark": 16
+      },
+      "ct2": {
+        "subjects": [
+          {"name": "FLAT", "total": 40, "obtained": 32},
+          {"name": "Python", "total": 40, "obtained": 38},
+          {"name": "Computer Graphics", "total": 40, "obtained": 31},
+          {"name": "Computer Network", "total": 40, "obtained": 34},
+          {"name": "Micro Processor", "total": 40, "obtained": 25}
+        ],
+        "passingMark": 16
+      }
+    },
+    "sem4": {
+      "ct1": {
+          "subjects": [
+              {"name": "Computer System Architecture", "total": 40, "obtained": 22},
+              {"name": "Database Management Systems", "total": 40, "obtained": 40},
+              {"name": "Object Oriented Programming", "total": 40, "obtained": 16},
+              {"name": "Design & Analysis of Algorithms", "total": 40, "obtained": 32},
+              {"name": "Discrete Mathematics", "total": 40, "obtained": 24}
+          ],
+          "passingMark": 16
+      },
+      "ct2": {
+          "subjects": [
+              {"name": "Computer System Architecture", "total": 40, "obtained": 30},
+              {"name": "Database Management Systems", "total": 40, "obtained": 36},
+              {"name": "Object Oriented Programming", "total": 40, "obtained": 32},
+              {"name": "Design & Analysis of Algorithms", "total": 40, "obtained": 34},
+              {"name": "Discrete Mathematics", "total": 40, "obtained": 28}
+          ],
+          "passingMark": 16
+      },
+      "endSem": {
+        "subjects": [
+          {"name": "Environmental Sciences (Constitution of India)", "endSemMax": 0, "endSemObt": 0, "ctMax": 0, "ctObt": 0, "taMax": 10, "taObt": 10},
+          {"name": "Computer System Architecture", "endSemMax": 100, "endSemObt": 61, "ctMax": 20, "ctObt": 11, "taMax": 30, "taObt": 30},
+          {"name": "Database Management Systems", "endSemMax": 100, "endSemObt": 65, "ctMax": 20, "ctObt": 20, "taMax": 30, "taObt": 30},
+          {"name": "Object Oriented Programming", "endSemMax": 100, "endSemObt": 56, "ctMax": 20, "ctObt": 8, "taMax": 30, "taObt": 30},
+          {"name": "Design & Analysis of Algorithms", "endSemMax": 100, "endSemObt": 63, "ctMax": 20, "ctObt": 16, "taMax": 30, "taObt": 30},
+          {"name": "Computer Organization & Architecture Lab", "endSemMax": 0, "endSemObt": 0, "ctMax": 0, "ctObt": 0, "taMax": 60, "taObt": 59},
+          {"name": "Object Oriented Programming Lab", "endSemMax": 0, "endSemObt": 0, "ctMax": 0, "ctObt": 0, "taMax": 60, "taObt": 59},
+          {"name": "Database Management Systems Lab", "endSemMax": 0, "endSemObt": 0, "ctMax": 0, "ctObt": 0, "taMax": 60, "taObt": 60},
+          {"name": "Virtual Laboratory", "endSemMax": 40, "endSemObt": 38, "ctMax": 0, "ctObt": 0, "taMax": 20, "taObt": 20},
+          {"name": "Discrete Mathematics", "endSemMax": 100, "endSemObt": 65, "ctMax": 20, "ctObt": 12, "taMax": 30, "taObt": 30}
+        ]
+      }
+    }
+  }
+  
